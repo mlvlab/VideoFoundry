@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation</title>
+<meta name="description" content="VideoFoundry is a self-evolving agentic data engine that jointly automates video collection and annotation to build domain-relevant training data for VideoLLMs from a benchmark description alone.">
+<meta property="og:title" content="VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation">
+<meta property="og:description" content="A video collector that evolves its search queries and a video annotator that evolves its annotation policy, both driven by verifier feedback.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mlvlab.github.io/VideoFoundry/static/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="static/img/favicon.png">
+<link rel="stylesheet" href="static/css/fonts.css">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="static/img/logo.png" alt=""><span>Video<em>Foundry</em></span></a>
+    <nav>
+      <a href="#video" data-teaser hidden>Video</a><a href="#abstract">Abstract</a><a href="#tour">Tour</a><a href="#feedback">Feedback</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas id="heroCanvas" aria-label="Animated foundry: videos are collected in a furnace, poured onto a conveyor, and annotated by robot workers"></canvas>
+  <div class="hero-shade"></div>
+  <div class="hero-copy">
+    <h1 class="wordmark"><img src="static/img/logo.png" alt=""><span>Video<em>Foundry</em></span></h1>
+    <p class="tagline">A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation</p>
+    <p class="authors">
+      <span><a href="https://www.seohyunleee.com/">Seohyun Lee</a><sup>1*</sup></span>
+      <span>Dohwan Ko<sup>2*</sup></span>
+      <span>Jihwan Park<sup>1</sup></span>
+      <span>Jinyoung Park<sup>1</sup></span>
+      <span>Sihyeon Kim<sup>2</sup></span>
+      <span>Joonmyung Choi<sup>2</sup></span>
+      <span>Jaewon Chu<sup>2</sup></span>
+      <span>Heera Kim<sup>3</sup></span>
+      <span>Noo-ri Kim<sup>3</sup></span>
+      <span>Minho Kim<sup>3</sup></span>
+      <span><a href="https://www.hyunwoojkim.com/home">Hyunwoo J. Kim</a><sup>1&dagger;</sup></span>
+    </p>
+    <p class="affil"><span><sup>1</sup>KAIST</span><span><sup>2</sup>Korea University</span><span><sup>3</sup>Hanwha Vision</span><span><sup>*</sup>Equal contribution</span><span><sup>&dagger;</sup>Corresponding author</span></p>
+    <div class="cta">
+      <span class="btn off" title="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper (soon)</span>
+      <a class="btn" href="https://github.com/seohyun8825/videofoundry_code"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/VideoFoundry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Models</a>
+      <a class="btn hot" href="#video" data-teaser hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Watch teaser</a>
+    </div>
+  </div>
+  <div class="scrollcue">Enter the foundry<i></i></div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b><i>+</i><span data-count="10.9" data-dec="1">10.9</span></b><span>points over human annotation on VALU</span></div>
+    <div class="stat"><b><span data-count="10.3" data-dec="1">10.3</span><i>&times;</i></b><span>cheaper than human annotation</span></div>
+    <div class="stat"><b><span data-count="6.9" data-dec="1">6.9</span><i>&times;</i></b><span>faster than human annotation</span></div>
+    <div class="stat"><b><span data-count="32" data-dec="0">32</span><i>/36</i></b><span>backbone&ndash;metric combinations where VideoFoundry is the best data engine</span></div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="band" id="video" data-teaser hidden>
+  <div class="wrap">
+    <div class="kicker">Control room</div>
+    <h2>The <em>80-second</em> tour</h2>
+    <div class="plate monitor rv">
+      <video controls playsinline preload="metadata" poster="static/img/teaser_poster.jpg">
+        <source src="static/videos/videofoundry-teaser.mp4" type="video/mp4">
+      </video>
+      <div class="leds"><i></i><i></i><i></i>VIDEOFOUNDRY &middot; TEASER &middot; NO AUDIO</div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- ============ ABSTRACT ============ -->
+<section class="band alt" id="abstract">
+  <div class="wrap two">
+    <div class="abstract rv">
+      <div class="kicker">Abstract</div>
+      <h2>Data that <em>evolves</em> with its model</h2>
+      <p>Adapting Video Large Language Models (VideoLLMs) to new domains and tasks requires large-scale training data comprising relevant videos and reliable annotations, yet manually constructing such data is labor-intensive and prohibitively expensive. Recent agentic pipelines automate video annotation using LLM-based agents, but typically rely on pre-collected video pools and fixed annotation policies for quality control rather than feedback from the target VideoLLM.</p>
+      <p>To address these limitations, we propose <strong>VideoFoundry</strong>, a self-evolving agentic data engine that jointly automates video collection and annotation to construct domain-relevant training data for a target benchmark with minimal human intervention. VideoFoundry comprises a <strong>video collector</strong> that retrieves videos from YouTube using benchmark descriptions and a <strong>video annotator</strong> that generates annotations for the collected videos. The collector iteratively refines search queries based on verifier feedback, while the annotator refines annotation policies based on verifier assessments of the target VideoLLM&rsquo;s performance.</p>
+      <p>Experiments with two backbone VideoLLMs on six benchmarks covering diverse domains, including robotics, medical applications, and video anomaly detection, demonstrate that VideoFoundry substantially improves target VideoLLM performance over agentic pipelines that rely on fixed annotation policies or pre-collected videos. Moreover, VideoFoundry outperforms human annotation by 10.9% while being 10.3&times; cheaper and 6.9&times; faster.</p>
+    </div>
+    <div class="rv">
+      <figure>
+        <div class="paperfig" data-zoom="static/img/fig1.jpg"><img src="static/img/fig1.jpg" alt="Existing video annotation pipelines versus VideoFoundry" loading="lazy"></div>
+        <figcaption>Existing pipelines apply a fixed annotation policy to manually pre-collected videos. VideoFoundry collects its own videos and refines both its search queries and its annotation policy from verifier feedback, without access to benchmark videos or ground-truth annotations.</figcaption>
+      </figure>
+      <div class="compare" style="margin-top:18px">
+        <div class="cmp bad"><div class="ic">&times;</div><div><b>Existing agentic pipelines</b><span>Manual video collection. A fixed annotation policy. No feedback from the model being trained.</span></div></div>
+        <div class="cmp good"><div class="ic">&check;</div><div><b>VideoFoundry</b><span>Automated collection with self-evolving search queries. A self-evolving annotation policy driven by target VideoLLM feedback.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="belt" aria-hidden="true"><div class="tl" style="animation-delay:0s"></div><div class="tl" style="animation-delay:-2.7s"></div><div class="tl" style="animation-delay:-5.3s"></div><div class="tl" style="animation-delay:-8s"></div><div class="tl" style="animation-delay:-10.7s"></div><div class="tl" style="animation-delay:-13.3s"></div></div>
+
+<!-- ============ TOUR ============ -->
+<section id="tour">
+  <div class="wrap tour-head">
+    <div class="kicker">Factory tour</div>
+    <h2>Walk the <em>foundry floor</em></h2>
+    <p class="lede">VideoFoundry is two self-evolving multi-agent systems on one line: a video collector that feeds the furnace and a video annotator that finishes every clip. Scroll to follow a benchmark description as it becomes training data.</p>
+  </div>
+  <div class="tour-stage">
+    <canvas id="tourCanvas" aria-label="Animated cutaway of the VideoFoundry pipeline"></canvas>
+    <div class="tour-dots" id="tourDots"></div>
+  </div>
+  <div class="tour-steps" id="tourSteps">
+    <article class="step" data-x="330" data-y="560" data-span="880">
+      <div class="card">
+        <div class="no">Station 00 &middot; Blueprint</div>
+        <h3>Start from a benchmark description</h3>
+        <p>The only input is a description of the target benchmark, such as its paper. To prevent leakage, only the parts that define the benchmark are kept: task definitions, data construction procedures, QA formats and evaluation protocols.</p>
+        <p>Two guideline generators turn it into <b>fixed</b> collection and annotation guidelines that every later step follows.</p>
+        <span class="chip grey">Collection Guideline Generator</span><span class="chip grey">Annotation Guideline Generator</span>
+      </div>
+    </article>
+    <article class="step" data-x="640" data-y="560" data-span="900">
+      <div class="card">
+        <div class="no">Station 01 &middot; Video Collector</div>
+        <h3>Search with generated queries</h3>
+        <p>The Query Generator writes YouTube search queries that cover diverse sources, settings and scenarios. Each round issues four queries, each translated into 15 search languages, and up to five new candidates per query move on.</p>
+        <span class="chip blue">Query Generator</span>
+      </div>
+    </article>
+    <article class="step" data-x="1070" data-y="520" data-span="860">
+      <div class="card">
+        <div class="no">Station 02 &middot; Video Collector</div>
+        <h3>Verify, trim, accept</h3>
+        <p>The Video Verifier checks whether a candidate holds the evidence and context the tasks need. The Video Editor trims a continuous segment, and the Verifier reassesses it against the same guidelines before it goes into the furnace.</p>
+        <p><b>Self-evolving search query.</b> Accepted videos reveal what is under-represented; rejected ones say which guideline was missed. That feedback rewrites the next round of queries.</p>
+        <span class="chip blue">Video Verifier</span><span class="chip blue">Video Editor</span><span class="chip red">Search-query loop</span>
+      </div>
+    </article>
+    <article class="step" data-x="1560" data-y="500" data-span="900">
+      <div class="card">
+        <div class="no">Station 03 &middot; The pour</div>
+        <h3>Pour the collected videos</h3>
+        <p>Collected clips are checked against benchmark videos by source ID and by perceptual hashing of sampled frames, then de-duplicated among themselves.</p>
+        <p>Each benchmark gets <b>100 training videos</b> for annotation and <b>50 validation videos</b> that are held back to judge the target model.</p>
+      </div>
+    </article>
+    <article class="step" data-x="2200" data-y="560" data-span="980">
+      <div class="card">
+        <div class="no">Station 04 &middot; Video Annotator</div>
+        <h3>Annotate under the current policy</h3>
+        <p>The Annotation Generator combines the fixed guidelines (what to ask, which schema) with the current annotation policy <span class="mono">P<sub>t</sub></span> (how to annotate) and attaches QA pairs with supporting temporal evidence, about 12 per video.</p>
+        <p>The initial policy <span class="mono">P<sub>0</sub></span> is a single sentence: &ldquo;Annotate the video and generate QA content using the supplied definitions and schema.&rdquo;</p>
+        <span class="chip green">Annotation Generator</span>
+      </div>
+    </article>
+    <article class="step" data-x="3090" data-y="540" data-span="900">
+      <div class="card">
+        <div class="no">Station 05 &middot; Video Annotator</div>
+        <h3>Train the target, then verify</h3>
+        <p>For every policy, a fresh copy of the target VideoLLM is fine-tuned from the same checkpoint on that policy&rsquo;s annotations. The Annotation Verifier scores its answers on the validation videos and explains each score.</p>
+        <p>The average is the policy score <span class="mono">S(P)</span>. Benchmark answers and scores are never used.</p>
+        <span class="chip green">Annotation Verifier</span><span class="chip grey">Target VideoLLM</span>
+      </div>
+    </article>
+    <article class="step" data-x="2290" data-y="430" data-span="700" data-stage="1">
+      <div class="card">
+        <div class="no">Station 06 &middot; Video Annotator</div>
+        <h3>Evolve the annotation policy</h3>
+        <p>The Annotation Policy Generator reads low-scoring and successful cases and proposes two child policies per step. The best of the parent and its children is kept:</p>
+        <div class="eq">P<sup>(t+1)</sup> = argmax<sub> P &isin; {P<sup>(t)</sup>} &cup; C<sup>(t)</sup></sub> S(P)</div>
+        <p>On VALU the retained policy goes</p>
+        <div class="tree"><b>P0</b><i>55.8</i><i>&rarr;</i><b>P02</b><i>61.5</i><i>&rarr;</i><b>P020</b><i>63.6</i></div>
+        <p style="margin-top:10px"><span class="chip green">Annotation Policy Generator</span><span class="chip purple">Annotation-policy loop</span></p>
+      </div>
+    </article>
+    <article class="step" data-x="1800" data-y="420" data-span="3660" data-wide="1">
+      <div class="card">
+        <div class="no">The whole line</div>
+        <h3>One engine, two feedback loops</h3>
+        <p>Verifier feedback flows back to the Query Generator; target-VideoLLM feedback flows back to the Policy Generator. Together they build domain-relevant training data with minimal human intervention.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CREW ============ -->
+<section class="band alt" id="crew">
+  <div class="wrap">
+    <div class="kicker">The crew</div>
+    <h2>Eight agents, <em>two shifts</em></h2>
+    <p class="lede">Each multi-agent system has four specialised agents. Two of them rewrite their own instructions from feedback; the others keep fixed roles.</p>
+    <div class="crew-title blue">Video Collector</div>
+    <div class="crew" id="crewA"></div>
+    <div class="crew-title green">Video Annotator</div>
+    <div class="crew" id="crewB"></div>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="band" id="feedback">
+  <div class="wrap">
+    <div class="kicker">Feedback in action</div>
+    <h2>How the line <em>rewrites itself</em></h2>
+    <p class="lede">Real revisions from the six benchmarks. On the left, verifier feedback on retrieved videos changes the next search query. On the right, verifier feedback on the target VideoLLM&rsquo;s answers changes the annotation policy.</p>
+    <div class="tabs" id="fbTabs" role="tablist"></div>
+    <div class="loops">
+      <div class="plate loop rv" id="fbQuery"></div>
+      <div class="plate loop rv" id="fbPolicy"></div>
+    </div>
+    <figure style="margin-top:26px" class="rv">
+      <div class="paperfig" data-zoom="static/img/fig5.jpg"><img src="static/img/fig5.jpg" alt="Self-evolving search query and annotation policy examples" loading="lazy"></div>
+      <figcaption><b>Self-evolving search query and annotation policy.</b> (a) Video Verifier feedback guides query refinement to retrieve diverse, relevant training videos. (b) Annotation Verifier assessments of the target VideoLLM guide policy refinement to address model weaknesses.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- ============ RESULTS ============ -->
+<section class="band alt viz-root" id="results">
+  <div class="wrap">
+    <div class="kicker">Main results</div>
+    <h2>Six benchmarks, <em>two backbones</em></h2>
+    <p class="lede">All engines share the same benchmark-derived guidelines and differ only in which feedback loop is switched on. Jointly evolving collection and annotation gives the best result among the data engines in 32 of 36 backbone&ndash;metric combinations.</p>
+    <div class="rowhead">
+      <div class="seg" id="bbSeg" role="tablist"><button class="on" data-bb="Qwen3.5-2B">Qwen3.5-2B</button><button data-bb="InternVL3.5-4B">InternVL3.5-4B</button></div>
+      <div class="legend"><span><i class="dot" style="background:var(--neutral)"></i>Zero-shot</span><span><i class="dot" style="background:var(--s1)"></i>VideoFoundry</span></div>
+    </div>
+    <div class="plate card rv">
+      <h4>From zero-shot to VideoFoundry</h4>
+      <p class="sub">One representative metric per benchmark; the pretrained model versus the same model trained on VideoFoundry data.</p>
+      <div class="chart" id="chDumb"></div>
+    </div>
+    <div class="plate rv" style="margin-top:18px">
+      <div class="tablewrap"><table class="res" id="resTable"></table></div>
+    </div>
+    <p class="note">Bold values marked with an orange bar are the best in each column. The search query and annotation policy columns show which self-evolving mechanism is enabled.</p>
+  </div>
+</section>
+
+<!-- ============ ANALYSIS ============ -->
+<section class="band viz-root" id="analysis">
+  <div class="wrap">
+    <div class="kicker">Analysis</div>
+    <h2>Why the feedback <em>works</em></h2>
+    <p class="lede">All analyses below use VALU with Qwen3.5-2B as the target VideoLLM.</p>
+    <div class="grid2">
+      <div class="plate card rv">
+        <h4>Verifier score tracks the benchmark</h4>
+        <p class="sub">Seven policies evaluated during refinement. Spearman &rho; = 0.79, Pearson r = 0.81, computed without benchmark answers.</p>
+        <div class="legend"><span><i class="dot" style="background:var(--s1)"></i>Selected policy</span><span><i class="ring" style="border-color:var(--neutral)"></i>Unselected policy</span></div>
+        <div class="chart" id="chCorr"></div>
+      </div>
+      <div class="plate card rv">
+        <h4>Refinement lifts performance</h4>
+        <p class="sub">Benchmark performance of the retained policy over refinement steps: 55.8 &rarr; 61.5 &rarr; 63.6.</p>
+        <div class="legend"><span><i style="border-color:var(--s1)"></i>Selected policy</span><span><i class="ring" style="border-color:var(--neutral)"></i>Unselected sibling</span></div>
+        <div class="chart" id="chSteps"></div>
+      </div>
+      <div class="plate card rv">
+        <h4>Cost efficiency</h4>
+        <p class="sub">Average performance against data construction cost per 100 training videos. Human is the mean of three annotators.</p>
+        <div class="chart" id="chCost"></div>
+      </div>
+      <div class="plate card rv">
+        <h4>Data scalability</h4>
+        <p class="sub">Average performance as the number of training videos grows from 50 to 800.</p>
+        <div class="legend" id="lgScale"></div>
+        <div class="chart" id="chScale"></div>
+      </div>
+      <div class="plate card rv">
+        <h4>A more diverse video pool</h4>
+        <p class="sub">Share of training videos in each of 20 shared visual clusters (SigLIP2, k-means), sorted by the share before self-evolving.</p>
+        <div class="legend"><span><i class="bar" style="background:var(--neutral)"></i>Before self-evolving</span><span><i class="bar" style="background:var(--s1)"></i>After self-evolving</span></div>
+        <div class="chart" id="chClus"></div>
+      </div>
+      <div class="plate card rv">
+        <h4>Sharper annotations</h4>
+        <p class="sub">Change in VALU TDG accuracy of the generated annotations on test videos after policy evolution, measured against ground-truth intervals.</p>
+        <div class="tiles">
+          <div class="tile"><b>+2.2</b><span>mIoU</span></div>
+          <div class="tile"><b>&minus;0.1</b><span>mR@0.3</span></div>
+          <div class="tile"><b>+2.4</b><span>mR@0.5</span></div>
+          <div class="tile"><b>+5.5</b><span>mR@0.7</span></div>
+        </div>
+        <h4 style="margin-top:22px">Annotation sources on VALU</h4>
+        <p class="sub">Same 100 collected videos and the same Annotation Generator model; only the pipeline differs.</p>
+        <div class="scrollx"><table class="mini" id="tS2"></table></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="plate card rv">
+        <h4>Data transfers across VideoLLMs</h4>
+        <p class="sub">Transfer trains each model on the data built with the final policy optimised for Qwen3.5-2B. Own uses data built with that model in the loop.</p>
+        <div class="scrollx"><table class="mini" id="tT2"></table></div>
+      </div>
+      <div class="plate card rv">
+        <h4>Not just distillation</h4>
+        <p class="sub">Replacing the Annotation Generator with Qwen3.5-2B, the same backbone as the target VideoLLM, still benefits from policy refinement.</p>
+        <div class="scrollx"><table class="mini" id="tS3"></table></div>
+        <figure style="margin-top:20px">
+          <div class="paperfig" data-zoom="static/img/fig2.jpg"><img src="static/img/fig2.jpg" alt="Overview of VideoFoundry" loading="lazy"></div>
+          <figcaption><b>Overview of VideoFoundry</b> as drawn in the paper.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIBTEX ============ -->
+<section class="band alt" id="bibtex">
+  <div class="wrap">
+    <div class="kicker">Cite</div>
+    <h2>BibTeX</h2>
+    <pre class="bib"><button class="copy" id="copyBib">Copy</button><code id="bibText">@article{lee2026videofoundry,
+  title   = {VideoFoundry: A Self-Evolving Agentic Data Engine for
+             Scalable Video Collection and Annotation},
+  author  = {Lee, Seohyun and Ko, Dohwan and Park, Jihwan and Park, Jinyoung and
+             Kim, Sihyeon and Choi, Joonmyung and Chu, Jaewon and Kim, Heera and
+             Kim, Noo-ri and Kim, Minho and Kim, Hyunwoo J.},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><img src="static/img/logo.png" alt=""><span>VideoFoundry &middot; KAIST &middot; Korea University &middot; Hanwha Vision</span></div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<div class="tip" id="tip"></div>
+
+<script src="static/js/foundry.js"></script>
+<script src="static/js/page.js"></script>
+</body>
+</html>
