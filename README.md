@@ -1,32 +1,53 @@
-# VideoFoundry
+<div align="center">
 
-**A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation**
+<a href="https://mlvlab.github.io/VideoFoundry/"><img src="https://raw.githubusercontent.com/mlvlab/VideoFoundry/gh-pages/static/readme/banner.gif" width="100%" alt="VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation"></a>
 
-[Project page](https://mlvlab.github.io/VideoFoundry/)
+<br>
 
-> **Code will be released soon.**
+[Seohyun Lee](https://www.seohyunleee.com/)<sup>1*</sup> · Dohwan Ko<sup>2*</sup> · Jihwan Park<sup>1</sup> · Jinyoung Park<sup>1</sup> · Sihyeon Kim<sup>2</sup> · Joonmyung Choi<sup>2</sup><br>
+Jaewon Chu<sup>2</sup> · Heera Kim<sup>3</sup> · Noo-ri Kim<sup>3</sup> · Minho Kim<sup>3</sup> · [Hyunwoo J. Kim](https://www.hyunwoojkim.com/home)<sup>1†</sup>
 
-Seohyun Lee<sup>1*</sup>, Dohwan Ko<sup>2*</sup>, Jihwan Park<sup>1</sup>, Jinyoung Park<sup>1</sup>, Sihyeon Kim<sup>2</sup>, Joonmyung Choi<sup>2</sup>, Jaewon Chu<sup>2</sup>, Heera Kim<sup>3</sup>, Noo-ri Kim<sup>3</sup>, Minho Kim<sup>3</sup>, Hyunwoo J. Kim<sup>1†</sup>
+<sup>1</sup>KAIST &nbsp;·&nbsp; <sup>2</sup>Korea University &nbsp;·&nbsp; <sup>3</sup>Hanwha Vision<br>
+<sub><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</sub>
 
-<sup>1</sup>KAIST · <sup>2</sup>Korea University · <sup>3</sup>Hanwha Vision · <sup>*</sup>Equal contribution · <sup>†</sup>Corresponding author
+<br>
 
-[![VideoFoundry](assets/overview.jpg)](https://mlvlab.github.io/VideoFoundry/)
+[![Project Page](https://img.shields.io/badge/Project_Page-ff8a1f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mlvlab.github.io/VideoFoundry/)
+[![Teaser](https://img.shields.io/badge/%E2%96%B6_Teaser-90_sec-338ced?style=for-the-badge)](https://mlvlab.github.io/VideoFoundry/#video)
+![Code](https://img.shields.io/badge/Code-coming_soon-55607a?style=for-the-badge&logo=github&logoColor=white)
+![Models](https://img.shields.io/badge/Models-coming_soon-55607a?style=for-the-badge&logo=huggingface&logoColor=white)
 
-VideoFoundry builds domain-relevant training data for a target VideoLLM from a benchmark
-description alone. It is made of two self-evolving multi-agent systems:
+</div>
 
-- **Video Collector** retrieves videos from YouTube with generated search queries. A Video
-  Verifier checks every candidate, a Video Editor trims the useful segment, and the verifier's
-  feedback rewrites the next round of queries.
-- **Video Annotator** generates QA annotations under an annotation policy. The target VideoLLM
-  is trained on them, an Annotation Verifier scores its answers on held-out validation videos,
-  and the policy is revised from that feedback.
+<br>
 
-## Code
+**VideoFoundry** turns a benchmark description into training data for a target VideoLLM. It collects its own videos, annotates them, and rewrites both its search queries and its annotation policy from verifier feedback.
 
-The code and the trained models will be released soon in this repository.
+<table>
+<tr>
+<td align="center" width="25%"><h3>+10.9</h3><sub>points over<br>human annotation</sub></td>
+<td align="center" width="25%"><h3>10.3×</h3><sub>cheaper than<br>human annotation</sub></td>
+<td align="center" width="25%"><h3>6.9×</h3><sub>faster than<br>human annotation</sub></td>
+<td align="center" width="25%"><h3>32 / 36</h3><sub>best results among<br>data engines</sub></td>
+</tr>
+</table>
 
-## Citation
+<p align="center">
+<a href="https://mlvlab.github.io/VideoFoundry/#tour"><img src="https://raw.githubusercontent.com/mlvlab/VideoFoundry/gh-pages/static/readme/pour.gif" width="92%" alt="Collected videos are poured from the furnace onto the annotation line"></a>
+</p>
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="https://raw.githubusercontent.com/mlvlab/VideoFoundry/gh-pages/static/img/robot_collector.png" height="64" alt=""><br><b>Video Collector</b><br><sub>Searches YouTube with generated queries. A verifier accepts or rejects every video, and its feedback rewrites the next queries.</sub></td>
+<td align="center" width="50%"><img src="https://raw.githubusercontent.com/mlvlab/VideoFoundry/gh-pages/static/img/robot_annotator.png" height="64" alt=""><br><b>Video Annotator</b><br><sub>Annotates the videos under a policy. The target VideoLLM is trained and scored on validation videos, and that feedback revises the policy.</sub></td>
+</tr>
+</table>
+
+## 🚧 Code
+
+**Code will be released soon.**
+
+## 📝 Citation
 
 ```bibtex
 @article{lee2026videofoundry,
