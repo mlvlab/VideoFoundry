@@ -2,7 +2,9 @@
 
 **A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation**
 
-[Project page](https://mlvlab.github.io/VideoFoundry/) · [Code](https://github.com/seohyun8825/videofoundry_code) · [Models](https://huggingface.co/VideoFoundry)
+[Project page](https://mlvlab.github.io/VideoFoundry/)
+
+> **Code will be released soon.**
 
 Seohyun Lee<sup>1*</sup>, Dohwan Ko<sup>2*</sup>, Jihwan Park<sup>1</sup>, Jinyoung Park<sup>1</sup>, Sihyeon Kim<sup>2</sup>, Joonmyung Choi<sup>2</sup>, Jaewon Chu<sup>2</sup>, Heera Kim<sup>3</sup>, Noo-ri Kim<sup>3</sup>, Minho Kim<sup>3</sup>, Hyunwoo J. Kim<sup>1†</sup>
 
@@ -20,13 +22,9 @@ description alone. It is made of two self-evolving multi-agent systems:
   is trained on them, an Annotation Verifier scores its answers on held-out validation videos,
   and the policy is revised from that feedback.
 
-## Repository layout
+## Code
 
-| Where | What |
-|---|---|
-| [`seohyun8825/videofoundry_code`](https://github.com/seohyun8825/videofoundry_code) | Official code: data engine, training and evaluation |
-| [`huggingface.co/VideoFoundry`](https://huggingface.co/VideoFoundry) | Trained models |
-| `gh-pages` branch of this repository | Source of the project page |
+The code and the trained models will be released soon in this repository.
 
 ## Citation
 
