@@ -81,6 +81,7 @@
   /* ---------- primitives ---------- */
   function rr(ctx, x, y, w, h, r) {
     ctx.beginPath();
+    r = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2)) || 0;   // a shrinking tile can ask for a slightly negative radius
     if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
     else {
       r = Math.min(r, w / 2, h / 2);
@@ -146,6 +147,7 @@
   const TILE_COL = [['#4ea6ff', '#1f6fd6'], ['#62c4ff', '#2488de'], ['#7aa8ff', '#4468e0'], ['#3fd0c4', '#1898ad'], ['#5b8cff', '#2d4fd0'], ['#56b6f7', '#2a78cf']];
   function tile(ctx, cx, cy, w, h, o = {}) {
     const id = o.id || 0, st = o.state || 'ok';
+    if (!(w > .5 && h > .5)) return;
     ctx.save(); ctx.translate(cx, cy); if (o.rot) ctx.rotate(o.rot); if (o.sc && o.sc !== 1) ctx.scale(o.sc, o.sc);
     if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
     const r = Math.min(w, h) * .16;
@@ -717,7 +719,7 @@
       if (isNew) { ctx.fillStyle = `rgba(37,200,141,${.2 + .25 * (o.stage != null ? .6 : flash)})`; ctx.fillRect(b.x + 14, y - 8, b.w - 28, 16); }
       text(ctx, ln, b.x + 18, y, 10.8, isNew ? '#0b6b48' : '#33415f', { mono: true, align: 'left', weight: isNew ? 700 : 500, min: 3.4 });
     });
-    if (si === 2) crown(ctx, b.x + b.w - tagw - 28, b.y + 24, .9);
+    if (si === 2) crown(ctx, b.x + b.w - tagw / 2 - 14, b.y - 9, 1.05);   // sits on the frame above the tag, clear of the title
     // policy generator on a hung platform, writing
     const px = b.x + b.w + 62;
     line(ctx, [[px - 44, 214], [px - 44, 506]], 4, INK); line(ctx, [[px + 44, 214], [px + 44, 506]], 4, INK);

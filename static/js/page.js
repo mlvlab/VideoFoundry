@@ -26,7 +26,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       Foundry.draw(ctx, t, getView(t, W, H), getOpts ? getOpts(t) : {});
     }
-    function loop() { raf = 0; if (!visible) return; frame(); if (!reduced) raf = requestAnimationFrame(loop); }
+    function loop() { raf = 0; if (!visible) return; try { frame(); } catch (e) { console.error(e); } if (!reduced) raf = requestAnimationFrame(loop); }
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }, { rootMargin: '80px' }).observe(canvas);
     window.addEventListener('resize', resize);
     resize();
