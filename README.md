@@ -4,7 +4,7 @@
 
 <br>
 
-[Seohyun Lee](https://www.seohyunleee.com/)<sup>1*</sup> · [Dohwan Ko](https://ikodoh.github.io/)<sup>2*</sup> · [Jihwan Park](https://jihwanp.github.io/)<sup>1</sup> · [Jinyoung Park](https://pjin0.github.io/)<sup>1</sup> · [Sihyeon Kim](https://blacktime14.github.io/)<sup>2</sup> · [Joonmyung Choi](https://scholar.google.com/citations?user=IaQRhu8AAAAJ)<sup>2</sup><br>
+[Seohyun Lee](https://www.seohyunleee.com/)<sup>1*</sup> · [Dohwan Ko](https://ikodoh.github.io/)<sup>2*</sup> · [Jihwan Park](https://jihwanp.github.io/)<sup>1</sup> · [Jinyoung Park](https://pjin0.github.io/)<sup>1</sup> · [Sihyeon Kim](https://blacktime14.github.io/)<sup>2</sup> · [Joonmyung Choi](https://joonmyungchoi.github.io/)<sup>2</sup><br>
 [Jaewon Chu](https://jaewonchu.github.io/)<sup>2</sup> · Heera Kim<sup>3</sup> · Noo-ri Kim<sup>3</sup> · Minho Kim<sup>3</sup> · [Hyunwoo J. Kim](https://www.hyunwoojkim.com/home)<sup>1†</sup>
 
 <sup>1</sup>KAIST &nbsp;·&nbsp; <sup>2</sup>Korea University &nbsp;·&nbsp; <sup>3</sup>Hanwha Vision<br>
