@@ -885,9 +885,9 @@
       nameTag(ctx, 396, 640, 'Query Generator', 'blue', la);
       nameTag(ctx, 900, 304, 'Video Editor', 'blue', la);
       nameTag(ctx, 1016, 268, 'Video Verifier', 'blue', la);
-      nameTag(ctx, L.za - 30, 846, 'Annotation Generator', 'green', la);
+      if (!o.noFloorTags) nameTag(ctx, L.za - 30, 846, 'Annotation Generator', 'green', la);
       nameTag(ctx, L.board.x + L.board.w + 62, 354, 'Policy Generator', 'green', la);
-      nameTag(ctx, L.gauge.x + 62, 846, 'Annotation Verifier', 'green', la);
+      if (!o.noFloorTags) nameTag(ctx, L.gauge.x + 62, 846, 'Annotation Verifier', 'green', la);
     }
     if (o.spot) {
       const sp = o.spot, g = ctx.createRadialGradient(sp.x, sp.y, sp.r * .55, sp.x, sp.y, sp.r * 1.5);
