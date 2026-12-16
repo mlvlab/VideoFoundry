@@ -666,18 +666,27 @@
     if (cs.pour > .01) {
       const lx = cs.x + Math.cos(cs.tilt) * 70 - Math.sin(cs.tilt) * -50, ly = cy + Math.sin(cs.tilt) * 70 + Math.cos(cs.tilt) * -50;
       const ex = 1812, ey = 574, pts = [], pts2 = [];
-      for (let i = 0; i <= 14; i++) { const u = i / 14, x = lerp(lx, ex, u), y = lerp(ly, ey, u * u * .86 + u * .14) - Math.sin(u * Math.PI) * 10; const wd = (13 - u * 5) * cs.pour; pts.push([x - wd * .3, y - wd]); pts2.unshift([x + wd * .3, y + wd]); }
-      glow(ctx, (lx + ex) / 2, (ly + ey) / 2, 150, 'rgba(255,160,40,.9)', .6 * cs.pour);
+      for (let i = 0; i <= 14; i++) { const u = i / 14, x = lerp(lx, ex, u), y = lerp(ly, ey, u * u * .86 + u * .14) - Math.sin(u * Math.PI) * 10; const wd = (21 - u * 8 + Math.sin(u * 9 - t * 14) * 1.6) * cs.pour; pts.push([x - wd * .3, y - wd]); pts2.unshift([x + wd * .3, y + wd]); }
+      glow(ctx, (lx + ex) / 2, (ly + ey) / 2, 210, 'rgba(255,160,40,.9)', .7 * cs.pour);
+      glow(ctx, ex, ey, 150, 'rgba(255,200,90,.95)', (.55 + .2 * Math.sin(t * 17)) * cs.pour);
       poly(ctx, pts.concat(pts2), C.org, 3);
       const c1 = [], c2 = [];
-      for (let i = 0; i <= 14; i++) { const u = i / 14, x = lerp(lx, ex, u), y = lerp(ly, ey, u * u * .86 + u * .14) - Math.sin(u * Math.PI) * 10; const wd = (5 - u * 2) * cs.pour; c1.push([x, y - wd]); c2.unshift([x, y + wd]); }
+      for (let i = 0; i <= 14; i++) { const u = i / 14, x = lerp(lx, ex, u), y = lerp(ly, ey, u * u * .86 + u * .14) - Math.sin(u * Math.PI) * 10; const wd = (9 - u * 3.5) * cs.pour; c1.push([x, y - wd]); c2.unshift([x, y + wd]); }
       poly(ctx, c1.concat(c2), C.hot, 0);
-      for (let k = 0; k < 7; k++) {
-        const ph = frac(t * 1.3 + k / 7), x = lerp(lx, ex, ph), y = lerp(ly, ey, ph * ph * .86 + ph * .14) - Math.sin(ph * Math.PI) * 10;
-        tile(ctx, x, y - 6, 34, 23, { id: k + Math.floor(t * 1.3 + k / 7) * 7 + 300, lw: 2, rot: ph * 7 + k, heat: .35, alpha: cs.pour });
+      for (let k = 0; k < 11; k++) {
+        const ph = frac(t * 1.5 + k / 11), x = lerp(lx, ex, ph), y = lerp(ly, ey, ph * ph * .86 + ph * .14) - Math.sin(ph * Math.PI) * 10;
+        tile(ctx, x + (hash(k * 4.1) - .5) * 10, y - 8 + (hash(k * 6.3) - .5) * 12, 34, 23, { id: k + Math.floor(t * 1.5 + k / 11) * 11 + 300, lw: 2, rot: ph * 7 + k, heat: .35, alpha: cs.pour });
       }
-      for (let k = 0; k < 10; k++) { const ph = frac(t * 2.2 + hash(k)); ctx.globalAlpha = (1 - ph) * cs.pour; ctx.fillStyle = C.yel; ctx.fillRect(ex + (hash(k * 3) - .5) * 90 * ph, ey - Math.sin(ph * Math.PI) * 46 - 6, 4, 4); }
-      ctx.globalAlpha = 1;
+      // sparks bursting from where the stream lands, and a few shed along it
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 34; k++) {
+        const ph = frac(t * (1.5 + hash(k * 2.9) * .9) + hash(k * 1.7)), ang = -Math.PI / 2 + (hash(k * 5.3) - .5) * 2.5, sp = 70 + hash(k * 9.1) * 150;
+        const along = k % 4 === 0, u0 = hash(k * 3.7) * .8, ox = along ? lerp(lx, ex, u0) : ex, oy = along ? lerp(ly, ey, u0 * u0 * .86 + u0 * .14) : ey - 4;
+        const x = ox + Math.cos(ang) * sp * ph * (along ? .5 : 1), y = oy + Math.sin(ang) * sp * ph * (along ? .4 : 1) + 190 * ph * ph, r = (1 - ph) * (2.2 + hash(k * 7.9) * 2.6);
+        ctx.globalAlpha = (1 - ph) * cs.pour; ctx.fillStyle = k % 3 ? '#ffd24a' : '#fff6d0';
+        ctx.beginPath(); ctx.arc(x, y, Math.max(.3, r), 0, TAU); ctx.fill();
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
     }
   }
 
