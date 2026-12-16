@@ -23,17 +23,6 @@ Jaewon Chu<sup>2</sup> · Heera Kim<sup>3</sup> · Noo-ri Kim<sup>3</sup> · Min
 
 **VideoFoundry** turns a benchmark description into training data for a target VideoLLM. It collects its own videos, annotates them, and rewrites both its search queries and its annotation policy from verifier feedback.
 
-<div align="center">
-<table>
-<tr>
-<td align="center"><h3>+10.9</h3><sub>points over<br>human annotation</sub></td>
-<td align="center"><h3>10.3×</h3><sub>cheaper than<br>human annotation</sub></td>
-<td align="center"><h3>6.9×</h3><sub>faster than<br>human annotation</sub></td>
-<td align="center"><h3>32 / 36</h3><sub>best in backbone–metric<br>combinations</sub></td>
-</tr>
-</table>
-</div>
-
 <p align="center">
 <a href="https://mlvlab.github.io/VideoFoundry/#tour"><img src="https://raw.githubusercontent.com/mlvlab/VideoFoundry/gh-pages/static/readme/pour.webp" width="92%" alt="Collected videos are poured from the furnace onto the annotation line"></a>
 <br>
