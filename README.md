@@ -12,6 +12,7 @@
 
 <br>
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.26190-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.26190)
 [![Project Page](https://img.shields.io/badge/Project_Page-ff8a1f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mlvlab.github.io/VideoFoundry/)
 [![Teaser](https://img.shields.io/badge/%E2%96%B6_Teaser-90_sec-338ced?style=for-the-badge)](https://mlvlab.github.io/VideoFoundry/#video)
 ![Code](https://img.shields.io/badge/Code-coming_soon-55607a?style=for-the-badge&logo=github&logoColor=white)
@@ -49,6 +50,7 @@
   author  = {Lee, Seohyun and Ko, Dohwan and Park, Jihwan and Park, Jinyoung and
              Kim, Sihyeon and Choi, Joonmyung and Chu, Jaewon and Kim, Heera and
              Kim, Noo-ri and Kim, Minho and Kim, Hyunwoo J.},
+  journal = {arXiv preprint arXiv:2612.26190},
   year    = {2026}
 }
 ```
